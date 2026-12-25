@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 747 442" width="747" height="442" role="img" aria-label="Bookkeeping: how it works" font-family="Segoe UI, system-ui, -apple-system, Arial, sans-serif">
+<title>Bookkeeping: how it works</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9aa7b4"/></marker></defs>
+<rect width="747" height="442" rx="14" fill="#0d1117"/>
+<text x="30" y="36" fill="#f0f6fc" font-size="19" font-weight="700">Bookkeeping: how it works</text>
+<text x="30" y="58" fill="#8b949e" font-size="13">Served by the Personal suite on 127.0.0.1:8780; data stays on this PC</text>
+<path d="M188 166L340.6 166" fill="none" stroke="#9aa7b4" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M490.6 156L504.6 156L504.6 166L550.6 166" fill="none" stroke="#9aa7b4" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M490.6 166L504.6 166L504.6 264L550.6 264" fill="none" stroke="#9aa7b4" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M490.6 176L504.6 176L504.6 354L550.6 354" fill="none" stroke="#9aa7b4" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="30" y="128" width="158" height="76" rx="8" fill="#161b22" stroke="#58a6ff" stroke-width="1.6"/>
+<text x="42" y="151" fill="#f0f6fc" font-size="13.5" font-weight="700">Bookkeeping page</text>
+<text x="42" y="173" fill="#8b949e" font-size="12">lit-html, shared UI</text>
+<text x="42" y="189" fill="#8b949e" font-size="12">English and Dutch</text>
+<rect x="340.56" y="128" width="150" height="76" rx="8" fill="#161b22" stroke="#58a6ff" stroke-width="1.6"/>
+<text x="352.56" y="151" fill="#f0f6fc" font-size="13.5" font-weight="700">Routes and sums</text>
+<text x="352.56" y="173" fill="#8b949e" font-size="12">strict validation</text>
+<text x="352.56" y="189" fill="#8b949e" font-size="12">rules per tax year</text>
+<rect x="550.56" y="128" width="166" height="76" rx="8" fill="#161b22" stroke="#58a6ff" stroke-width="1.6"/>
+<text x="562.56" y="151" fill="#f0f6fc" font-size="13.5" font-weight="700">Own records</text>
+<text x="562.56" y="173" fill="#8b949e" font-size="12">JSON and receipts</text>
+<text x="562.56" y="189" fill="#8b949e" font-size="12">integer cents</text>
+<rect x="550.56" y="234" width="166" height="60" rx="8" fill="#161b22" stroke="#58a6ff" stroke-width="1.6"/>
+<text x="562.56" y="257" fill="#f0f6fc" font-size="13.5" font-weight="700">Invoices app</text>
+<text x="562.56" y="279" fill="#8b949e" font-size="12">read, mark paid</text>
+<rect x="550.56" y="324" width="166" height="60" rx="8" fill="#161b22" stroke="#58a6ff" stroke-width="1.6"/>
+<text x="562.56" y="347" fill="#f0f6fc" font-size="13.5" font-weight="700">Finance app</text>
+<text x="562.56" y="369" fill="#8b949e" font-size="12">bank lines, read only</text>
+<rect data-role="label" x="210" y="157" width="109" height="16" rx="4" fill="#0d1117"/><text x="264" y="169" text-anchor="middle" fill="#c9d1d9" font-size="11">POST, app header</text>
+<rect x="30" y="403" width="14" height="12" rx="3" fill="#161b22" stroke="#58a6ff" stroke-width="1.6"/><text x="50" y="414" fill="#8b949e" font-size="11">Part of the app</text>
+</svg>

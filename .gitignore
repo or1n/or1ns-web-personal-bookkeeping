@@ -1,0 +1,34 @@
+node_modules/
+data/
+# bank exports, databases and anything made from them never enter the repository
+*.csv
+*.940
+*.sta
+*.camt
+*.xml
+*.xlsx
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+*.sqlite
+profiles/
+imports/
+exports/
+backups/
+# private data and secrets stay local
+.env
+.env.*
+logs/
+*.log
+*.tmp
+captures/
+*.pem
+*.key
+# internal notes and documents stay on this PC; the README is the public document
+*.md
+!README.md
+!SECURITY.md
+!NOTICE.md
+!CREDITS.md
+*.bak

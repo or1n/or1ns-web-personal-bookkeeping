@@ -1,0 +1,24 @@
+{
+  "title": "Bookkeeping: how it works",
+  "subtitle": "Served by the Personal suite on 127.0.0.1:8780; data stays on this PC",
+  "alt": "Bookkeeping: how it works",
+  "columns": [
+    { "nodes": [
+      { "id": "n0", "title": "Bookkeeping page", "role": "component", "row": 0, "lines": ["lit-html, shared UI", "English and Dutch"] }
+    ] },
+    { "nodes": [
+      { "id": "n1", "title": "Routes and sums", "role": "component", "row": 0, "lines": ["strict validation", "rules per tax year"] }
+    ] },
+    { "nodes": [
+      { "id": "n2", "title": "Own records", "role": "component", "row": 0, "lines": ["JSON and receipts", "integer cents"] },
+      { "id": "n3", "title": "Invoices app", "role": "component", "row": 1, "lines": ["read, mark paid"] },
+      { "id": "n4", "title": "Finance app", "role": "component", "row": 2, "lines": ["bank lines, read only"] }
+    ] }
+  ],
+  "edges": [
+    { "from": "n0", "to": "n1", "label": "POST, app header" },
+    { "from": "n1", "to": "n2" },
+    { "from": "n1", "to": "n3" },
+    { "from": "n1", "to": "n4" }
+  ]
+}

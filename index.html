@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Bookkeeping for a one-person business with the KOR: invoices, purchases, assets, kilometres, hours and the yearly income tax figures, on this PC only.">
+<meta name="color-scheme" content="light dark">
+<title>Bookkeeping</title>
+<script src="/shared/js/boot-prefs.js" data-lang="en" data-theme="system"></script>
+<link rel="stylesheet" href="/shared/design/ui-personal.css">
+<link rel="stylesheet" href="/shared/design/ui-print.css">
+</head>
+<body>
+<div class="frame">
+  <header class="topbar">
+    <div class="brand"><span class="brand__mark" aria-hidden="true">€</span><div><h1 data-i18n="title">Bookkeeping</h1><p class="brand__sub" data-i18n="tagline">Your one-person business, on this PC only</p></div></div>
+    <div class="topbar__actions"><label class="profile-pick"><span class="muted small hide-sm" data-i18n="profile">Profile</span> <select id="profile-pick" class="select" aria-label="Profile" data-i18n-aria-label="profile"></select></label> <button id="profile-new" class="btn btn--ghost btn--sm" type="button" data-i18n="addProfile">+ Profile</button></div>
+  </header>
+  <main id="app" class="stack"></main>
+</div>
+<script type="module" src="js/app.mjs"></script>
+<script type="module" src="/shared/js/suite-bar.mjs?app=bookkeeping&header=x-bookkeeping-app"></script>
+</body>
+</html>
