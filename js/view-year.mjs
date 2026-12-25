@@ -55,6 +55,6 @@ export function yearView(d, reload) {
       <label class="check"><input type="checkbox" name="starter" .checked=${d.inputs.starter}> ${t("starter")}</label>
       <label class="field"><span class="field__label">${t("otherIncome")}</span><input class="input" name="otherIncome" inputmode="decimal" .value=${centsText(d.inputs.otherIncomeCents)}></label>
       <label class="field"><span class="field__label">${t("lijfrente")}</span><input class="input" name="lijfrente" inputmode="decimal" .value=${centsText(d.inputs.lijfrenteCents)}></label>
-      <button class="btn btn--primary" type="submit">${t("save")}</button></form>`), { sub: t("inputsSub") })}
+      <button class="btn btn--primary" type="submit">${t("save")}</button></form>`), { sub: t("inputsSub"), cls: "no-print" })}
     ${tileView(t("exportTitle"), html`<div class="cluster">${EXPORTS.map((k) => html`<button class="btn btn--sm" type="button" @click=${() => exportCsv(k)}>${t("csv", { what: exportName(k) })}</button>`)}<button class="btn btn--sm btn--primary" type="button" @click=${() => window.print()}>${t("print")}</button></div>`, { sub: t("exportSub"), cls: "no-print" })}`;
 }
