@@ -6,6 +6,8 @@
 
 [What it does](#what-it-does) · [Features](#features) · [How it is built](#how-it-is-built) · [Run](#run) · [Security](#security) · [Credits](#credits-and-licence)
 
+<img src="docs/screenshots/bookkeeping.png" width="900" alt="Bookkeeping year overview with the made-up example profile">
+
 ## What it does
 
 - Keeps purchases with receipts, assets, kilometres, hours and other income; takes the invoices from the Invoices app.
