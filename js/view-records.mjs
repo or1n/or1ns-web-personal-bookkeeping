@@ -10,7 +10,7 @@ import { state, call, eur, day, num, download } from "./ctx.mjs";
 // [field, control, extra]
 export const FIELDS = {
   expense: [["date", "date"], ["supplier", "text"], ["description", "text"], ["category", "category"], ["amountCents", "money"], ["businessPct", "int", 100], ["paidOn", "date", "optional"]],
-  income: [["date", "date"], ["customer", "text"], ["description", "text"], ["amountCents", "money"], ["paidOn", "date", "optional"]],
+  income: [["date", "date"], ["customer", "text"], ["description", "text"], ["amountCents", "money"], ["paidOn", "date", "optional"], ["separate", "bool", false]],
   asset: [["date", "date"], ["name", "text"], ["supplier", "text"], ["costCents", "money"], ["residualCents", "money", "zero"], ["years", "int", 5], ["businessPct", "int", 100], ["kia", "bool"], ["paidOn", "date", "optional"], ["disposedOn", "date", "optional"]],
   trip: [["date", "date"], ["from", "text"], ["to", "text"], ["purpose", "text"], ["kmTenths", "tenths"]],
   hours: [["date", "date"], ["minutes", "hours"], ["note", "text"]],
@@ -36,7 +36,7 @@ const shown = (kind, v) => (kind === "money" ? centsText(v) : kind === "tenths" 
 
 function control(type, [k, kind, extra], value) {
   const required = kind !== "bool" && extra !== "optional" && extra !== "zero" && !OPTIONAL.has(k) && !(type === "asset" && k === "supplier");
-  if (kind === "bool") return html`<label class="check"><input type="checkbox" name=${k} .checked=${value ?? true}> ${t(`field.${k}`)}</label>`;
+  if (kind === "bool") return html`<label class="check"><input type="checkbox" name=${k} .checked=${value ?? extra ?? true}> ${t(`field.${k}`)}</label>`;
   const start = value === undefined ? (kind === "int" ? String(extra) : k === "date" ? new Date().toISOString().slice(0, 10) : "") : shown(kind, value);
   const input = kind === "category" ? html`<select class="select" name=${k}>${state.categories.map((c) => html`<option value=${c} ?selected=${c === (value ?? "other")}>${t(`cat.${c}`)}</option>`)}</select>`
     : html`<input class="input" name=${k} type=${kind === "date" ? "date" : "text"} inputmode=${kind === "money" || kind === "int" || kind === "tenths" || kind === "hours" ? "decimal" : "text"} maxlength=${k === "description" || k === "purpose" || k === "note" ? 200 : 80} ?required=${required} .value=${start}>`;

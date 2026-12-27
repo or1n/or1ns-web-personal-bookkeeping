@@ -9,8 +9,10 @@ import { state, call, HDR } from "./ctx.mjs";
 import { yearView } from "./view-year.mjs";
 import { invoicesView } from "./view-invoices.mjs";
 import { recordsView } from "./view-records.mjs";
+import { statementView } from "./view-statement.mjs";
+import { taxView } from "./view-tax.mjs";
 
-const TABS = ["overview", "invoices", "expense", "income", "asset", "trip", "hours"];
+const TABS = ["overview", "statement", "tax", "invoices", "expense", "income", "asset", "trip", "hours"];
 const $ = (s) => /** @type {any} */ (document.querySelector(s));
 let seq = 0, busy = false;
 
@@ -23,6 +25,7 @@ async function load(fetchData = true) {
     const data = await call("/api/year", { year: state.year });
     if (mine !== seq) return;   // a newer request is on its way
     state.data = data;
+    state.statement = null; state.tax = null;
     $("#page-error")?.remove();
   } catch (e) { if (mine !== seq) return; showPageError(e, { message: t("couldNotLoad"), host: undefined, onRetry: () => load() }); }
   busy = false; render();
@@ -30,10 +33,10 @@ async function load(fetchData = true) {
 
 function render() {
   const d = state.data, tab = state.tab;
-  const body = !d ? "" : tab === "overview" ? yearView(d, load) : tab === "invoices" ? invoicesView(d, load) : recordsView(tab, d.records[tab], load);
+  const body = !d ? "" : tab === "overview" ? yearView(d, load) : tab === "statement" ? statementView(render) : tab === "tax" ? taxView(render) : tab === "invoices" ? invoicesView(d, load) : recordsView(tab, d.records[tab], load);
   draw(html`<div class="stack">
     ${state.profile === state.demo ? html`<section class="ui-card ui-card--pad no-print"><p>${t("demoNote")} <button class="btn btn--sm" type="button" @click=${() => goProfile("main")}>${t("startOwn")}</button></p></section>` : ""}
-    <section class="ui-card ui-card--pad no-print"><div class="filters cluster"><label class="field"><span class="field__label">${t("year")}</span><select class="select" .value=${live(String(state.year))} @change=${(e) => { state.year = Number(e.target.value); state.edit = null; state.matches = null; state.data = null; load(); }}>${state.years.map((y) => html`<option value=${y} ?selected=${y === state.year}>${y}</option>`)}</select></label></div></section>
+    <section class="ui-card ui-card--pad no-print"><div class="filters cluster"><label class="field"><span class="field__label">${t("year")}</span><select class="select" .value=${live(String(state.year))} @change=${(e) => { state.year = Number(e.target.value); state.edit = null; state.matches = null; state.data = null; state.statement = null; state.tax = null; load(); }}>${state.years.map((y) => html`<option value=${y} ?selected=${y === state.year}>${y}</option>`)}</select></label></div></section>
     <nav class="tabs" aria-label=${t("title")}>${TABS.map((id) => html`<button type="button" class=${`tab${id === tab ? " is-active" : ""}`} aria-current=${id === tab ? "page" : "false"} @click=${() => { state.tab = id; state.edit = null; render(); }}>${t(`tabs.${id}`)}</button>`)}</nav>
     ${busy ? html`<div role="status"><span class="small muted">${t("loading")}</span><div class="meter meter--indeterminate"><div class="meter__fill"></div></div></div>` : ""}
     ${body}</div>`, $("#app"));

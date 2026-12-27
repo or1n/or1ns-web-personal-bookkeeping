@@ -10,6 +10,7 @@
 
 - Keeps purchases with receipts, assets, kilometres, hours and other income; takes the invoices from the Invoices app.
 - Shows who has paid, what is overdue and how close the year is to the KOR limit of EUR 20,000.
+- Makes a profit and loss statement and balance overview per year, quarter or month, and a 2026 income tax estimate (box 1, box 3, deductions, credits).
 - Lists the figures for the income tax return (2025, 2026, 2027) with how each one is calculated.
 - English and Dutch. It files nothing and it is not tax advice.
 
@@ -20,12 +21,14 @@ The built-in example profile `jane-doe` is made up.
 | Feature | What you get |
 | --- | --- |
 | **Year overview** | Profit, depreciation, investment deduction, entrepreneur deductions, SME exemption, tax and Zvw estimate, balance figures, checks and tips. |
+| **Profit and loss** | Income statement and balance overview per period, printed or saved as PDF. |
+| **Income tax** | Estimate of what to pay or get back for 2026, side business as other work or as business profit, document checklist, deadline 1 May. Not tax advice. |
 | **Invoices and payments** | Open, overdue and paid per customer; payments suggested from the Finance app's bank import, confirmed by you. |
 | **Receipts** | PDF or picture attached to a purchase or asset, kept by content hash. |
 | **Export** | CSV per list and for the year; print or save as PDF. |
 | **Profiles** | Same names as in Invoices and Finance. |
 
-Figures marked on screen as not verified come from secondary sources or from the year before. The tax estimate assumes you are under state-pension age.
+Figures marked on screen as not verified come from secondary sources or from the year before. Other income that matches an invoice is counted once. The tax estimate assumes you are under state-pension age.
 
 ## How it is built
 
