@@ -1,5 +1,6 @@
 // Bookkeeping: the page shell, the year and the tabs. The server does the sums (lib/); the page asks and draws.
-import { html, draw, fresh, live } from "/shared/js/view.mjs";
+import { choiceFilter } from "/shared/js/choice-filter.mjs";
+import { html, draw, fresh } from "/shared/js/view.mjs";
 import { ask } from "/shared/js/dialog.mjs";
 import { toast, initFeedback } from "/shared/js/feedback.mjs";
 import { showPageError } from "/shared/js/data-states.mjs";
@@ -11,8 +12,12 @@ import { invoicesView } from "./view-invoices.mjs";
 import { recordsView } from "./view-records.mjs";
 import { statementView } from "./view-statement.mjs";
 import { taxView } from "./view-tax.mjs";
+import { aloneView } from "./view-feed.mjs";
 
-const TABS = ["overview", "statement", "tax", "invoices", "expense", "income", "asset", "trip", "hours"];
+const ALL_TABS = ["overview", "statement", "tax", "invoices", "expense", "income", "asset", "trip", "hours"];
+/** The business books have every tab but the personal tax; the year overview has only that. */
+const tabs = () => (state.features.includes("yearTax") ? ["tax"] : ALL_TABS.filter((id) => id !== "tax"));
+const isYear = () => state.features.includes("yearTax");
 const $ = (s) => /** @type {any} */ (document.querySelector(s));
 let seq = 0, busy = false;
 
@@ -32,13 +37,17 @@ async function load(fetchData = true) {
 }
 
 function render() {
-  const d = state.data, tab = state.tab;
+  const d = state.data;
+  if (!tabs().includes(state.tab)) state.tab = tabs()[0];
+  const tab = state.tab;
   const body = !d ? "" : tab === "overview" ? yearView(d, load) : tab === "statement" ? statementView(render) : tab === "tax" ? taxView(render) : tab === "invoices" ? invoicesView(d, load) : recordsView(tab, d.records[tab], load);
   draw(html`<div class="stack">
     ${state.profile === state.demo ? html`<section class="ui-card ui-card--pad no-print"><p>${t("demoNote")} <button class="btn btn--sm" type="button" @click=${() => goProfile("main")}>${t("startOwn")}</button></p></section>` : ""}
-    <section class="ui-card ui-card--pad no-print"><div class="filters cluster"><label class="field"><span class="field__label">${t("year")}</span><select class="select" .value=${live(String(state.year))} @change=${(e) => { state.year = Number(e.target.value); state.edit = null; state.matches = null; state.data = null; state.statement = null; state.tax = null; load(); }}>${state.years.map((y) => html`<option value=${y} ?selected=${y === state.year}>${y}</option>`)}</select></label></div></section>
-    <nav class="tabs" aria-label=${t("title")}>${TABS.map((id) => html`<button type="button" class=${`tab${id === tab ? " is-active" : ""}`} aria-current=${id === tab ? "page" : "false"} @click=${() => { state.tab = id; state.edit = null; render(); }}>${t(`tabs.${id}`)}</button>`)}</nav>
+    <section class="ui-card ui-card--pad no-print">${choiceFilter({ label: t("year"), multi: false, chosen: [String(state.year)], options: state.years.map((y) => ({ value: String(y), label: String(y) })),
+      onChange: ([y]) => { if (!y) return; state.year = Number(y); state.edit = null; state.matches = null; state.data = null; state.statement = null; state.tax = null; load(); } })}</section>
+    <nav class="tabs" aria-label=${t("title")}>${tabs().map((id) => html`<button type="button" class=${`tab${id === tab ? " is-active" : ""}`} aria-current=${id === tab ? "page" : "false"} @click=${() => { state.tab = id; state.edit = null; render(); }}>${t(`tabs.${id}`)}</button>`)}</nav>
     ${busy ? html`<div role="status"><span class="small muted">${t("loading")}</span><div class="meter meter--indeterminate"><div class="meter__fill"></div></div></div>` : ""}
+    ${d && !isYear() && tab === "overview" ? aloneView(render) : ""}
     ${body}</div>`, $("#app"));
 }
 
@@ -47,7 +56,7 @@ function goProfile(name) { const u = new URL(location.href); u.searchParams.set(
 async function start() {
   initFeedback?.();
   const info = await fetch("/api/profiles").then((r) => r.json());
-  Object.assign(state, { demo: info.demo, years: info.years, categories: info.categories });
+  Object.assign(state, { features: info.features ?? [], demo: info.demo, years: info.years, categories: info.categories });
   const now = new Date().getFullYear();
   state.year = info.years.includes(now) ? now : info.years.at(-1);
   const asked = new URLSearchParams(location.search).get("profile");
@@ -62,7 +71,8 @@ async function start() {
     const j = await r.json().catch(() => ({}));
     if (r.ok) goProfile(j.name); else toast(j.error || "HTTP " + r.status, { tone: "warn" });
   });
-  const relabel = () => { applyStatic(t); document.title = t("title"); render(); };
+  if (isYear()) { $("h1[data-i18n]").dataset.i18n = "titleYear"; $(".brand__sub[data-i18n]").dataset.i18n = "taglineYear"; }
+  const relabel = () => { applyStatic(t); document.title = t(isYear() ? "titleYear" : "title"); render(); };
   addEventListener("suite:prefs", relabel);
   relabel();
   await load();

@@ -1,5 +1,6 @@
 // Income statement and balance overview for a period; the server does the sums, the report prints as PDF.
 import { html } from "/shared/js/view.mjs";
+import { choiceFilter } from "/shared/js/choice-filter.mjs";
 import { tileView } from "/shared/js/parts.mjs";
 import { printReport } from "/shared/js/report-sheet.mjs";
 import { toast } from "/shared/js/feedback.mjs";
@@ -49,7 +50,7 @@ const table = (lines, foot) => html`<div class="table-wrap table-wrap--all"><tab
 export function statementView(redraw) {
   if (state.statement?.key !== `${state.year}-${state.period}`) queueMicrotask(() => load(redraw));
   const s = state.statement?.data;
-  const pick = html`<div class="cluster no-print"><label class="field"><span class="field__label">${t("pl.period")}</span><select class="select" @change=${(e) => { state.period = e.target.value; redraw(); }}>${PERIODS.map((p) => html`<option value=${p} ?selected=${p === state.period}>${periodName(p)}</option>`)}</select></label>
+  const pick = html`<div class="cluster no-print">${choiceFilter({ label: t("pl.period"), inline: true, multi: false, chosen: [state.period], options: PERIODS.map((p) => ({ value: p, label: periodName(p) })), onChange: ([p]) => { if (!p) return; state.period = p; redraw(); } })}
     ${s?.supported ? html`<button class="btn btn--sm btn--primary" type="button" @click=${() => pdf(s)}>${t("print")}</button>` : ""}</div>`;
   if (!s) return tileView(t("pl.statement"), html`${pick}<p role="status" class="muted">${state.statement?.error || t("loading")}</p>`);
   const r = rows(s);

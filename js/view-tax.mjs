@@ -6,6 +6,7 @@ import { printReport } from "/shared/js/report-sheet.mjs";
 import { toast } from "/shared/js/feedback.mjs";
 import { t } from "./i18n.mjs";
 import { state, call, eur, day } from "./ctx.mjs";
+import { sourceView } from "./view-feed.mjs";
 
 const GROUPS = {
   work: ["wageCents", "withheldCents", "prepaidCents"],
@@ -72,10 +73,12 @@ const field = (k, value) => html`<label class="field"><span class="field__label"
 export function taxView(redraw) {
   if (state.tax?.key !== String(state.year)) queueMicrotask(() => load(redraw));
   const d = state.tax?.data;
+  const source = sourceView(d?.from, redraw, () => load(redraw));
   if (!d) return tileView(t("tax.figures"), html`<p role="status" class="muted">${state.tax?.error || t("loading")}</p>`);
-  if (!d.supported) return tileView(t("tax.figures"), html`<p class="empty">${t("tax.unsupported")}</p>`);
+  if (!d.supported) return html`${d.missing === "feed" ? "" : tileView(t("tax.figures"), html`<p class="empty">${t("tax.unsupported")}</p>`)}${source}`;
   const [label, amount] = outcome(d);
   return html`
+    ${source}
     ${tileView(t("tax.figures"), html`<p class="callout callout--warn">${t("tax.estimate")}</p>
       <p><strong>${label}: ${amount}</strong></p><p>${t("tax.zvw")}: ${eur(d.zvw)}</p><p>${t("tax.deadline", { date: day(d.deadline) })}</p>
       <div class="table-wrap table-wrap--all"><table class="ui-table"><thead><tr><th>${t("item")}</th><th class="num">${t("amount")}</th></tr></thead><tbody>${figures(d).map(([a, b]) => html`<tr><td>${a}</td><td class="num">${b}</td></tr>`)}</tbody></table></div>
