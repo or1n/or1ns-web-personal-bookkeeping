@@ -113,3 +113,5 @@ export const STRINGS = {
     exportTitle: "Exporteren", exportSub: "Voor je boekhouder of je archief", csv: "CSV: {what}", print: "Afdrukken of als PDF opslaan",
   },
 };
+STRINGS.en.letters = { button: "Letter PDF", title: "Receipt from a government letter", sub: "PDFs of the letters saved from the MijnOverheid Berichtenbox on this PC.", sender: "Sender", subject: "Subject", attach: "Attach PDF", none: "No saved letters with a PDF.", previous: "Previous", next: "Next", page: "Page {page} of {pages}" };
+STRINGS.nl.letters = { button: "Brief-PDF", title: "Bon uit een overheidsbrief", sub: "PDF's van de brieven uit de MijnOverheid Berichtenbox op deze pc.", sender: "Afzender", subject: "Onderwerp", attach: "PDF koppelen", none: "Geen opgeslagen brieven met een PDF.", previous: "Vorige", next: "Volgende", page: "Pagina {page} van {pages}" };

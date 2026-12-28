@@ -22,7 +22,8 @@ const HEADER = "x-bookkeeping-app";
 
 export const store = createStore(DATA);
 const bank = createBankStore(join(suiteRoot("PersonalSuite"), "finance"));
-export const { table: apiRoutes, api } = createRoutes({ send, store, invoices: { profiles: invoiceProfiles, read: readInvoices, setPaid: setInvoicePaid }, bankFile: bank.fileOf });
+export const { table: apiRoutes, api } = createRoutes({ send, store, invoices: { profiles: invoiceProfiles, read: readInvoices, setPaid: setInvoicePaid }, bankFile: bank.fileOf,
+  lettersDir: process.env.FINANCE_LETTERS_DIR || join(suiteRoot("PersonalSuite"), "..", "berichtenbox") });
 
 export const handler = async (req, res) => {
   if (shield(req, res)) return;

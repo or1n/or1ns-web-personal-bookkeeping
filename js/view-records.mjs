@@ -6,6 +6,7 @@ import { ask } from "/shared/js/dialog.mjs";
 import { toast } from "/shared/js/feedback.mjs";
 import { t } from "./i18n.mjs";
 import { state, call, eur, day, num, download } from "./ctx.mjs";
+import { letterPicker, pickLetter } from "./view-letters.mjs";
 
 // [field, control, extra]
 export const FIELDS = {
@@ -89,5 +90,6 @@ export function recordsView(type, list, reload) {
     ${list.length ? html`<div class="table-wrap table-wrap--all"><table class="ui-table"><thead><tr>${LIST[type].map((k) => html`<th class=${["money", "int", "tenths", "hours"].includes(kinds[k]) ? "num" : ""}>${t(`field.${k}`)}</th>`)}<th>${t("action")}</th></tr></thead>
     <tbody>${list.map((r) => html`<tr>${LIST[type].map((k) => html`<td class=${["money", "int", "tenths", "hours"].includes(kinds[k]) ? "num" : ""} data-no-translate>${cellText(kinds[k], r[k])}</td>`)}
       <td><div class="cluster">${r.receipt ? html`<button class="btn btn--sm" type="button" @click=${() => openReceipt(type, r)}>${t("receiptOpen")}</button>` : RECEIPT.has(type) ? badge("!", "warn") : ""}
-      <button class="btn btn--sm btn--ghost" type="button" @click=${() => { state.edit = r; redraw(); }}>${t("edit")}</button><button class="btn btn--sm btn--ghost" type="button" @click=${() => remove(type, r, reload)}>${t("remove")}</button></div></td></tr>`)}</tbody></table></div>` : html`<p class="empty">${t("empty")}</p>`}`, { sub: t(`listSub.${type}`) })}`;
+      ${RECEIPT.has(type) && state.profile !== state.demo ? html`<button class="btn btn--sm btn--ghost" type="button" @click=${() => pickLetter(type, r, reload)}>${t("letters.button")}</button>` : ""}
+      <button class="btn btn--sm btn--ghost" type="button" @click=${() => { state.edit = r; redraw(); }}>${t("edit")}</button><button class="btn btn--sm btn--ghost" type="button" @click=${() => remove(type, r, reload)}>${t("remove")}</button></div></td></tr>`)}</tbody></table></div>` : html`<p class="empty">${t("empty")}</p>`}`, { sub: t(`listSub.${type}`) })}${letterPicker(type, list, reload)}`;
 }

@@ -2,7 +2,7 @@
 import { test, after } from "node:test";
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
-import { mkdtempSync, rmSync, mkdirSync } from "node:fs";
+import { mkdtempSync, rmSync, mkdirSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
@@ -65,4 +65,22 @@ test("records: add, change, receipt, export, delete", async () => {
 test("server code, tests and data are not served", async () => {
   for (const p of ["/server.mjs", "/lib/calc.mjs", "/tests/calc.test.mjs", "/package.json"]) assert.equal((await fetch(`http://127.0.0.1:${port}${p}`)).status, 403);
   assert.equal((await fetch(`http://127.0.0.1:${port}/js/app.mjs`)).status, 200);
+});
+
+test("the PDF of a saved letter becomes a receipt, stored by content hash", async () => {
+  const box = join(dir, "berichtenbox", "Archief");
+  mkdirSync(box, { recursive: true });
+  writeFileSync(join(box, "a.pdf"), "%PDF-1.4 made up");
+  writeFileSync(join(box, "b.pdf"), "not a pdf");
+  writeFileSync(join(dir, "berichtenbox", "index.csv"), ["folder,date,sender,subject,text_file,attachments,message_id", "Archief,2099-01-02,Dienst,Bericht,Archief/a.txt,a.pdf; b.pdf,m1"].join("\n"));
+  assert.equal((await json("/api/receipt/letters", { profile: "jane-doe", page: 0 })).status, 409);
+  assert.equal((await json("/api/profiles", { name: "letters-test" })).status, 200);
+  const list = await json("/api/receipt/letters", { profile: "letters-test", page: 0 });
+  assert.deepEqual(list.items[0].files, ["a.pdf", "b.pdf"]);
+  const made = await json("/api/save", { profile: "letters-test", type: "expense", record: { date: "2026-01-02", supplier: "Shop", description: "", category: "other", amountCents: 100, businessPct: 100, paidOn: "" } });
+  const ask = { profile: "letters-test", type: "expense", id: made.id, messageId: "m1" };
+  assert.equal((await json("/api/receipt/letter", { ...ask, index: 1 })).status, 400);
+  assert.equal((await json("/api/receipt/letter", { ...ask, index: 0 })).status, 200);
+  const got = await json("/api/receipt/get", { profile: "letters-test", type: "expense", id: made.id });
+  assert.equal(Buffer.from(got.data, "base64").toString(), "%PDF-1.4 made up");
 });

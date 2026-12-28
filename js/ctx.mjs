@@ -3,7 +3,7 @@ import { formatCents } from "/shared/js/money.mjs";
 import { locale } from "./i18n.mjs";
 
 export const HDR = { "Content-Type": "application/json", "x-bookkeeping-app": "1" };
-export const state = { profile: "main", demo: "jane-doe", tab: "overview", year: 2026, years: [2026], categories: [], data: null, edit: null, formKey: 0, matches: null, period: "year", statement: null, tax: null };
+export const state = { profile: "main", demo: "jane-doe", tab: "overview", year: 2026, years: [2026], categories: [], data: null, edit: null, formKey: 0, pick: null, matches: null, period: "year", statement: null, tax: null };
 
 export async function call(path, body = {}) {
   const r = await fetch(path, { method: "POST", headers: HDR, body: JSON.stringify({ profile: state.profile, ...body }) });
