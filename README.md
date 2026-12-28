@@ -39,7 +39,7 @@ Figures marked on screen as not verified come from secondary sources or from the
 | Layer | How |
 | --- | --- |
 | **Front end** | ES modules drawn with lit-html, strict Content-Security-Policy, shared UI library only |
-| **Back end** | Personal suite server on port 8780, plain `node:http`, no packages |
+| **Back end** | Local Personal suite server, plain `node:http`, no packages |
 | **Data** | One JSON file per profile plus receipts, integer cents, daily backups; keep the folder 7 years |
 | **Quality** | `node --test tests/*.test.mjs` |
 
@@ -49,7 +49,7 @@ Figures marked on screen as not verified come from secondary sources or from the
 node personal/tray/server.mjs
 ```
 
-Then open `http://localhost:8780/bookkeeping/`.
+Then open `http://localhost:<port>/bookkeeping/`.
 
 ## Security
 

@@ -5,6 +5,7 @@
 import { resolve, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { shield } from "../../shared/node/guard.mjs";
+import { suitePort } from "../../shared/node/suites.mjs";
 import { userDataDir, suiteRoot, startMirror, storageRoutes } from "../../shared/node/userdir.mjs";
 import { send, readJson, serveFile, guard, isSharedAsset } from "../../shared/node/http.mjs";
 import { serveAppFile } from "../../shared/node/asset-links.mjs";
@@ -17,7 +18,7 @@ const ROOT = resolve(fileURLToPath(new URL(".", import.meta.url)));
 const SHARED = resolve(ROOT, "..", "..", "shared");
 const DATA = userDataDir({ suite: "PersonalSuite", app: "bookkeeping" });
 const STORE = { suite: "PersonalSuite", app: "bookkeeping", dir: DATA }; startMirror(STORE);
-const PORT = Number(process.env.SUITE_PORT || process.env.PORT) || 8780;   // the Personal suite's port (one port per suite)
+const PORT = Number(process.env.SUITE_PORT || process.env.PORT) || suitePort("personal");   // the Personal suite's port (one port per suite)
 const HEADER = "x-bookkeeping-app";
 
 export const store = createStore(DATA);
