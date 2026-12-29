@@ -12,7 +12,7 @@
 
 One app, two places. In the [MONO Backoffice](https://github.com/or1n/or1ns-web-mono-backoffice) suite it is the business books. In the Personal suite it is **Year overview**: your income tax for one year, with the business figures read from MONO.
 
-- Keeps purchases with receipts, assets, kilometres, hours and other income; takes the invoices from the Invoices app.
+- Keeps purchases with receipts, assets, kilometres, hours and other income; in the business suite it takes the invoices from the Invoices app there; the Personal suite has no invoices.
 - Shows who has paid, what is overdue and how close the year is to the KOR limit of EUR 20,000.
 - Makes a profit and loss statement and balance overview per year, quarter or month, and a 2026 income tax estimate (box 1, box 3, deductions, credits).
 - Lists the figures for the income tax return (2025, 2026, 2027) with how each one is calculated.
@@ -32,7 +32,7 @@ The built-in example profile `jane-doe` is made up.
 | **Export** | CSV per list and for the year; print or save as PDF. |
 | **Year overview** | Personal suite only: the income tax estimate, with wage and tax withheld filled from your payslips. |
 | **One-way feed** | The business books answer a read-only request for one year's figures, with a token. Nothing goes back; the last answer is kept for when the books are off. |
-| **Profiles** | Same names as in Invoices and Finance. |
+| **Profiles** | Same names as in Finance. |
 
 Figures marked on screen as not verified come from secondary sources or from the year before. Other income that matches an invoice is counted once. In the business suite the estimate counts the business profit alone. The tax estimate assumes you are under state-pension age.
 
@@ -65,7 +65,7 @@ Report a problem privately through the repository's GitHub security advisories.
 
 ## Related
 
-**Personal suite:** [Planner](https://github.com/or1n/or1ns-web-personal-planner) · [Invoices](https://github.com/or1n/or1ns-web-personal-invoices) · [Expense Splitter](https://github.com/or1n/or1ns-web-personal-splitter)
+**Personal suite:** [Planner](https://github.com/or1n/or1ns-web-planner) · [Expense Splitter](https://github.com/or1n/or1ns-web-splitter)
 
 [All repositories](https://github.com/or1n/or1ns-web-apps) · [Shared UI library](https://github.com/or1n/or1ns-web-shared)
 

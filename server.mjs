@@ -6,13 +6,12 @@ import { existsSync } from "node:fs";
 import { resolve, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { shield } from "../../shared/node/guard.mjs";
-import { appData, appFolder, appStore, instance, instancePort, sourceRoot, personalEnv } from "../../shared/node/instance.mjs";
+import { appData, appFolder, appStore, hasFeature, instance, instancePort, sourceRoot, personalEnv } from "../../shared/node/instance.mjs";
 import { startMirror, storageRoutes } from "../../shared/node/userdir.mjs";
 import { send, readJson, serveFile, guard, isSharedAsset } from "../../shared/node/http.mjs";
 import { serveAppFile } from "../../shared/node/asset-links.mjs";
 import { createStore as createBankStore } from "../finance/lib/db.mjs";
 import { list as payslipList } from "../finance/lib/payslips.mjs";
-import { invoiceProfiles, readInvoices, setInvoicePaid } from "../invoices/server.mjs";
 import { createStore } from "./lib/store.mjs";
 import { createRoutes } from "./lib/routes.mjs";
 
@@ -32,7 +31,12 @@ function wages(profile, year) {
   if (!years.length) return null;
   return { wageCents: years.reduce((s, y) => s + (y.printedTaxable ?? y.taxable), 0), withheldCents: years.reduce((s, y) => s + (y.printedTax ?? y.taxWithheld), 0) };
 }
-export const { table: apiRoutes, api } = createRoutes({ send, store, features: instance().features, dataDir: DATA, wages, invoices: { profiles: invoiceProfiles, read: readInvoices, setPaid: setInvoicePaid }, bankFile: bank.fileOf,
+// Invoices belong to the business suite: only a suite with that feature loads them. The personal year overview gets the business
+// figures from that suite's read-only year feed and never opens its records.
+const business = hasFeature("invoices") ? await import(`../../mono-backoffice/apps/invoices/server.mjs`) : null;
+const invoices = business ? { profiles: business.invoiceProfiles, read: business.readInvoices, setPaid: business.setInvoicePaid }
+  : { profiles: async () => [], read: async () => [], setPaid: async () => { throw Object.assign(new Error("Invoices are kept in the business suite"), { status: 404 }); } };
+export const { table: apiRoutes, api } = createRoutes({ send, store, features: instance().features, dataDir: DATA, wages, invoices, bankFile: bank.fileOf,
   lettersDir: personalEnv("FINANCE_LETTERS_DIR") || join(sourceRoot(), "berichtenbox") });
 
 export const handler = async (req, res) => {

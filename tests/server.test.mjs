@@ -8,15 +8,16 @@ import { join } from "node:path";
 
 const dir = mkdtempSync(join(tmpdir(), "books-srv-"));
 process.env.MSC_DATA_ROOT = dir;
+process.env.SUITE_INSTANCE = "mono";   // the books with invoices are the business suite's
 process.env.LOCALAPPDATA = join(dir, "nothing");   // never pick up older data of this PC
-for (const app of ["bookkeeping", "invoices"]) mkdirSync(join(dir, "PersonalSuite", app), { recursive: true });   // present, so nothing is copied in
+for (const app of ["bookkeeping", "invoices"]) mkdirSync(join(dir, "Monoframe", app), { recursive: true });   // present, so nothing is copied in
 let handler;
 const server = createServer((req, res) => handler(req, res));
 await new Promise((r) => server.listen(0, "127.0.0.1", () => r(undefined)));
 const port = /** @type {any} */ (server.address()).port;
 process.env.SUITE_PORT = String(port);
 ({ handler } = await import("../server.mjs"));
-await (await import("../../invoices/server.mjs")).demoReady;
+await (await import("../../../mono-backoffice/apps/invoices/server.mjs")).demoReady;
 after(() => { server.close(); rmSync(dir, { recursive: true, force: true }); });
 
 const post = (p, body, headers = { "x-bookkeeping-app": "1" }) => fetch(`http://127.0.0.1:${port}${p}`, { method: "POST", headers: { "Content-Type": "application/json", ...headers }, body: JSON.stringify(body) });
@@ -40,7 +41,7 @@ test("the demo has figures, with the invoices of the Invoices demo", async () =>
 test("paying an invoice is stored in the invoice itself", async () => {
   const sent = (await json("/api/year", { profile: "jane-doe", year: 2026 })).invoices.find((i) => i.status === "verstuurd");
   assert.equal((await json("/api/paid", { profile: "jane-doe", type: "invoice", id: sent.id, paidOn: "2026-12-01" })).status, 200);
-  const after_ = (await (await import("../../invoices/server.mjs")).readInvoices("jane-doe")).find((i) => i.id === sent.id);
+  const after_ = (await (await import("../../../mono-backoffice/apps/invoices/server.mjs")).readInvoices("jane-doe")).find((i) => i.id === sent.id);
   assert.deepEqual([after_.status, after_.betaaldOp], ["betaald", "2026-12-01"]);
 });
 
@@ -68,11 +69,11 @@ test("server code, tests and data are not served", async () => {
 });
 
 test("the PDF of a saved letter becomes a receipt, stored by content hash", async () => {
-  const box = join(dir, "berichtenbox", "Archief");
+  const box = join(dir, "Monoframe", "berichtenbox", "Archief");
   mkdirSync(box, { recursive: true });
   writeFileSync(join(box, "a.pdf"), "%PDF-1.4 made up");
   writeFileSync(join(box, "b.pdf"), "not a pdf");
-  writeFileSync(join(dir, "berichtenbox", "index.csv"), ["folder,date,sender,subject,text_file,attachments,message_id", "Archief,2099-01-02,Dienst,Bericht,Archief/a.txt,a.pdf; b.pdf,m1"].join("\n"));
+  writeFileSync(join(dir, "Monoframe", "berichtenbox", "index.csv"), ["folder,date,sender,subject,text_file,attachments,message_id", "Archief,2099-01-02,Dienst,Bericht,Archief/a.txt,a.pdf; b.pdf,m1"].join("\n"));
   assert.equal((await json("/api/receipt/letters", { profile: "jane-doe", page: 0 })).status, 409);
   assert.equal((await json("/api/profiles", { name: "letters-test" })).status, 200);
   const list = await json("/api/receipt/letters", { profile: "letters-test", page: 0 });
