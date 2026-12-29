@@ -4,6 +4,7 @@ import { html, draw, fresh } from "/shared/js/view.mjs";
 import { ask } from "/shared/js/dialog.mjs";
 import { toast, initFeedback } from "/shared/js/feedback.mjs";
 import { showPageError } from "/shared/js/data-states.mjs";
+import { hubNames } from "/shared/js/hub-names.mjs";
 import { applyStatic } from "/shared/js/i18n-app.mjs";
 import { t } from "./i18n.mjs";
 import { state, call, HDR } from "./ctx.mjs";
@@ -61,6 +62,7 @@ async function start() {
   state.year = info.years.includes(now) ? now : info.years.at(-1);
   const asked = new URLSearchParams(location.search).get("profile");
   state.profile = asked && info.profiles.includes(asked) ? asked : info.default;
+  hubNames(() => state.profile);
   const pick = $("#profile-pick");
   fresh(html`${info.profiles.map((n) => html`<option value=${n} ?selected=${n === state.profile}>${n}</option>`)}`, pick);
   pick.addEventListener("change", () => goProfile(pick.value));

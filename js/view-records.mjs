@@ -18,6 +18,8 @@ export const FIELDS = {
 };
 const OPTIONAL = new Set(["description"]);
 const RECEIPT = new Set(["expense", "asset"]);
+// the names the hub knows, offered while typing
+const listOf = (type, k) => (k === "supplier" || k === "customer" ? "hub-parties" : type === "asset" && k === "name" ? "hub-products" : "");
 const toNumber = (s) => { const n = Number(String(s).trim().replace(",", ".")); return String(s).trim() && Number.isFinite(n) && n >= 0 ? n : undefined; };
 
 /** Form values to a record; returns [record, null] or [null, message]. */
@@ -40,7 +42,7 @@ function control(type, [k, kind, extra], value) {
   if (kind === "bool") return html`<label class="check"><input type="checkbox" name=${k} .checked=${value ?? extra ?? true}> ${t(`field.${k}`)}</label>`;
   const start = value === undefined ? (kind === "int" ? String(extra) : k === "date" ? new Date().toISOString().slice(0, 10) : "") : shown(kind, value);
   const input = kind === "category" ? html`<select class="select" name=${k}>${state.categories.map((c) => html`<option value=${c} ?selected=${c === (value ?? "other")}>${t(`cat.${c}`)}</option>`)}</select>`
-    : html`<input class="input" name=${k} type=${kind === "date" ? "date" : "text"} inputmode=${kind === "money" || kind === "int" || kind === "tenths" || kind === "hours" ? "decimal" : "text"} maxlength=${k === "description" || k === "purpose" || k === "note" ? 200 : 80} ?required=${required} .value=${start}>`;
+    : html`<input class="input" name=${k} list=${listOf(type, k)} type=${kind === "date" ? "date" : "text"} inputmode=${kind === "money" || kind === "int" || kind === "tenths" || kind === "hours" ? "decimal" : "text"} maxlength=${k === "description" || k === "purpose" || k === "note" ? 200 : 80} ?required=${required} .value=${start}>`;
   return html`<label class="field"><span class="field__label">${t(`field.${k}`)}</span>${input}</label>`;
 }
 
